@@ -117,7 +117,20 @@
   text-align: center;
   color: #888;
   font-size: 0.85rem;
-  margin: 0.5rem 0 0;
+  line-height: 1.5;
+  max-width: 46rem;
+  margin: 0.5rem auto 0;
+  padding: 0 1rem;
+}
+
+.swarm-plot-container .emphasis-note .note-high {
+  color: #d6604d;
+  font-weight: 600;
+}
+
+.swarm-plot-container .emphasis-note .note-low {
+  color: #4393c3;
+  font-weight: 600;
 }
 
 .swarm-plot-container .click-hint {

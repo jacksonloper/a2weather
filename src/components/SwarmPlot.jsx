@@ -570,6 +570,16 @@ export default function SwarmPlot({ data, selectedDays, onExpandedChange }) {
         <p className="emphasis-note">
           Larger, white-outlined dots are {emphasizedYear}, the most recent year on record
           {expandedDay ? ' for this day' : ' for these days'}.
+          {!expandedDay && (
+            <>
+              {' '}Each day's {emphasizedYear} reading is compared with the same calendar date in
+              earlier years: the <span className="note-high">red number above</span> is how many
+              years ago that date last had a high at least as warm, and
+              the <span className="note-low">blue number below</span> is how many years ago it
+              last had a low at least as cold. A dash means {emphasizedYear} has no reading for
+              that date yet, or no earlier year on record matched it.
+            </>
+          )}
         </p>
       )}
       {!expandedDay && (
