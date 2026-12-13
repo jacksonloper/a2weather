@@ -113,6 +113,13 @@
   width: 100%;
 }
 
+.swarm-plot-container .emphasis-note {
+  text-align: center;
+  color: #888;
+  font-size: 0.85rem;
+  margin: 0.5rem 0 0;
+}
+
 .swarm-plot-container .click-hint {
   text-align: center;
   color: #888;

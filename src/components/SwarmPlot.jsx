@@ -47,6 +47,18 @@ export default function SwarmPlot({ data, selectedDays, onExpandedChange }) {
       .sort((a, b) => a.year - b.year);
   }, [data, expandedDay]);
 
+  // Year whose points are drawn larger, for the caption under the chart.
+  // Mirrors the maxYear each view computes: the latest year among the days shown.
+  const emphasizedYear = useMemo(() => {
+    if (!data || data.length === 0) return null;
+    if (expandedDay) {
+      return expandedDayData.length ? d3.max(expandedDayData, d => d.year) : null;
+    }
+    const selectedDaySet = new Set(selectedDays.map(d => `${d.month}-${d.day}`));
+    const year = d3.max(data, d => selectedDaySet.has(`${d.month}-${d.day}`) ? d.year : undefined);
+    return year ?? null;
+  }, [data, selectedDays, expandedDay, expandedDayData]);
+
   // Render expanded detail view for a specific day
   useEffect(() => {
     if (!data || data.length === 0 || !svgRef.current || !expandedDay) return;
@@ -509,7 +521,7 @@ export default function SwarmPlot({ data, selectedDays, onExpandedChange }) {
     // Legend
     const legend = g.append('g')
       .attr('class', 'legend')
-      .attr('transform', `translate(${innerWidth - 180}, -40)`);
+      .attr('transform', `translate(${innerWidth - 220}, -40)`);
 
     const legendData = [
       { type: 'min', label: TYPE_LABELS.min },
@@ -554,6 +566,12 @@ export default function SwarmPlot({ data, selectedDays, onExpandedChange }) {
   return (
     <div ref={containerRef} className="swarm-plot-container">
       <svg ref={svgRef}></svg>
+      {emphasizedYear != null && (
+        <p className="emphasis-note">
+          Larger, white-outlined dots are {emphasizedYear}, the most recent year on record
+          {expandedDay ? ' for this day' : ' for these days'}.
+        </p>
+      )}
       {!expandedDay && (
         <p className="click-hint">Click on a day to see year-by-year detail</p>
       )}
